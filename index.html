@@ -215,7 +215,7 @@ dialog::backdrop{background:#0b1018c7}
 [data-mode=night] .sun{transform:translate(96px,-30px) scale(.4);background:#f3eedd}
 .kan{position:absolute;right:max(18px,2.5vw);top:64px;z-index:1;writing-mode:vertical-rl;font-size:clamp(104px,29vw,150px);line-height:1;letter-spacing:.02em;display:flex;gap:10px;transition:opacity .6s}
 .kan small{font-size:.27em;align-self:flex-end;letter-spacing:.14em}[data-mode=night] .kan{opacity:0}
-.hero h1{font-variant-numeric:lining-nums tabular-nums}@media(min-width:721px){.hero>div{padding-left:max(18px,2.5vw)}}
+.hero h1{font-variant-numeric:lining-nums tabular-nums}.hero h1 small{display:block;font-size:.5em;line-height:1.15;letter-spacing:-.02em}@media(min-width:721px){.hero>div{padding-left:max(18px,2.5vw)}}
 /* Red "done" stamp */
 .todo{position:relative}.hanko{position:absolute;right:4px;top:12px;width:50px;height:50px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);font-size:28px;line-height:1;display:grid;place-items:center;transform:rotate(-12deg);letter-spacing:0;pointer-events:none}
 /* Snow over Niseko, petals on the anniversary */
@@ -723,7 +723,7 @@ function renderToday() {
   let h;
   if (t < DEPART && !(d && t > DEPART - 12 * 36e5)) {
     const days = Math.ceil((DEPART - t) / 864e5), list = openTodos().slice(0, 4);
-    h = `<div class="now two"><div class="now"><div class="pic hero">${pic("tokyo")}<i class="sun"></i><span class="kan" lang="ja" aria-hidden="true">東京<small>ニセコ</small></span><div><h1><span id="count">${days}</span> ${days === 1 ? "day" : "days"}</h1><p>until Tokyo, then Niseko.<br>Ten years, Matt and Dawn.</p></div></div>
+    h = `<div class="now two"><div class="now"><div class="pic hero">${pic("tokyo")}<i class="sun"></i><span class="kan" lang="ja" aria-hidden="true">東京<small>ニセコ</small></span><div><h1><span id="count">${days}</span> ${days === 1 ? "day" : "days"}<small>until Japan</small></h1><p>Ten years, Matt and Dawn.</p></div></div>
             <div class="card"><h2>Fixed times</h2>${DAYS.flatMap(x => x.stops.filter(s => s.fix && s.at !== "15:20").map(s => [x, s])).map(([x, s]) => { const v = view(s); return `<button class="row" style="grid-template-columns:74px minmax(0,1fr) auto" data-day="${x.id}"><time>${x.dow} ${x.d}<br>${short(s.at)}</time><span>${esc(v.n)}</span>${tag(v.st)}</button>`; }).join("")}</div></div>
       <div class="card"><h2>Next to book</h2><div class="list brief">${list.length ? list.map(todoHTML).join("") : `<p class="dim">Everything is ticked off.</p>`}</div>
       <div class="acts"><button data-go="bookings">All ${openTodos().length} to-dos</button><button data-sim="on">Preview a trip day</button></div></div></div>`;
