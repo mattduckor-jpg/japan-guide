@@ -1,5 +1,5 @@
 // Keeps a full copy of the guide on the phone. VERSION changes whenever any file does.
-const PRE = "japan-guide-", VERSION = PRE + "fbff3e59bd";
+const PRE = "japan-guide-", VERSION = PRE + "a3953f6517";
 const FILES = [
  "./",
  "fonts/shippori-mincho-japanese-400.woff2",
